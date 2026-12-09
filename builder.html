@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Design your own bouquet: choose flowers, wrapping, extras and a personal message.">
+  <title>Build a Bouquet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/builder.css">
+</head>
+<body>
+  <header id="header" class="header scrolled">
+    <div class="container nav">
+      <a href="index.html" class="logo" data-brand>Bloom &amp; Co.</a>
+      <nav id="nav-menu" class="menu" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="builder.html" aria-current="page">Build a Bouquet</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <a href="cart.html" class="cart-link" aria-label="Cart">🛍 <span id="cart-count" class="cart-count">0</span></a>
+      <button id="nav-toggle" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="builder-page">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Made just for them</p><h1 class="page-title">Build Your Bouquet</h1>
+        <p class="small">Pick your blooms, wrapping and a message. The price is an estimate; we confirm the final total on WhatsApp.</p></div>
+
+      <div class="builder">
+        <div class="steps">
+          <section class="step"><h2><span>1</span> Choose flowers</h2>
+            <p class="hint" id="stem-hint"></p>
+            <div id="flower-list" class="flower-list"></div></section>
+
+          <section class="step"><h2><span>2</span> Pick a wrapping</h2>
+            <div id="wrap-list" class="opt-grid"></div></section>
+
+          <section class="step"><h2><span>3</span> Add extras <small>(optional)</small></h2>
+            <div id="extra-list" class="opt-grid"></div></section>
+
+          <section class="step"><h2><span>4</span> Personal message <small>(optional)</small></h2>
+            <textarea id="note" rows="3" placeholder="Happy birthday! Wishing you a beautiful year ahead..."></textarea>
+            <p class="small right"><span id="note-count">0</span> / <span id="note-max"></span></p></section>
+        </div>
+
+        <aside class="summary" aria-label="Bouquet summary">
+          <h2>Your bouquet</h2>
+          <div id="preview" class="preview" aria-hidden="true"></div>
+          <ul id="lines" class="lines"></ul>
+          <div class="total"><span>Estimated total</span><strong id="total">RM 0.00</strong></div>
+          <button id="add-btn" class="btn" disabled>Add to Cart</button>
+          <button id="clear-btn" class="btn btn-ghost btn-sm" type="button">Start over</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="mbar"><div><span class="small">Estimated total</span><strong id="mtotal">RM 0.00</strong></div>
+    <button id="madd-btn" class="btn btn-sm" disabled>Add to Cart</button></div>
+
+  <footer class="footer">
+    <div class="container center">
+      <p class="logo" data-brand>Bloom &amp; Co.</p>
+      <p class="small">&copy; <span id="year"></span> <span data-brand></span>. Handcrafted with love.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/builder-data.js"></script>
+  <script src="js/builder.js"></script>
+</body>
+</html>
