@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+  <header id="header" class="header scrolled">
+    <div class="container nav">
+      <a href="index.html" class="logo" data-brand>Bloom &amp; Co.</a>
+      <nav id="nav-menu" class="menu" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="builder.html">Build a Bouquet</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <a href="cart.html" class="cart-link" aria-label="Cart" aria-current="page">🛍 <span id="cart-count" class="cart-count">0</span></a>
+      <button id="nav-toggle" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="cart-page">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Almost there</p><h1 class="page-title">Your Cart</h1></div>
+
+      <div id="empty" class="empty-cart" hidden>
+        <p class="big">🌷</p>
+        <p>Your cart is empty.</p>
+        <div class="actions"><a href="shop.html" class="btn">Browse the Shop</a><a href="builder.html" class="btn btn-ghost">Build a Bouquet</a></div>
+      </div>
+
+      <div id="cart-layout" class="cart-layout" hidden>
+        <div>
+          <ul id="cart-list" class="cart-list"></ul>
+          <div class="list-actions">
+            <a href="shop.html" class="small-link">&larr; Continue shopping</a>
+            <button id="clear-cart" class="small-link" type="button">Clear cart</button>
+          </div>
+        </div>
+        <aside class="summary" aria-label="Order summary">
+          <h2>Summary</h2>
+          <div class="row"><span>Items</span><span id="s-items">0</span></div>
+          <div class="row"><span>Subtotal</span><span id="s-sub">RM 0.00</span></div>
+          <div class="row muted"><span>Delivery</span><span>Calculated at checkout</span></div>
+          <div class="row total"><span>Total</span><strong id="s-total">RM 0.00</strong></div>
+          <p id="warn" class="warn" hidden>Some items are no longer available. Please remove them to continue.</p>
+          <a id="checkout-btn" href="checkout.html" class="btn">Proceed to Checkout</a>
+          <p class="small">You'll confirm your order on WhatsApp. No payment is taken on this website.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container center">
+      <p class="logo" data-brand>Bloom &amp; Co.</p>
+      <p class="small">&copy; <span id="year"></span> <span data-brand></span>. Handcrafted with love.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart-page.js"></script>
+</body>
+</html>
