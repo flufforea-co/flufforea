@@ -38,9 +38,10 @@
   }
 
   const applyProducts = map => PRODUCTS.forEach(p => { if (map[p.id]) p.status = map[p.id]; });
-  const applyBuilder = (b, map) => b.flowers.forEach(f => { if (map[f.id]) f.available = map[f.id] === "available"; });
+  const GROUPS = ["flowers", "wraps", "extras"];
+  const applyBuilder = (b, map) => GROUPS.forEach(g => (b[g] || []).forEach(o => { if (map[o.id]) o.available = map[o.id] === "available"; }));
   const differs = map => PRODUCTS.some(p => map[p.id] && p.status !== map[p.id]) ||
-    (window.BUILDER && window.BUILDER.flowers.some(f => map[f.id] && f.available !== (map[f.id] === "available")));
+    (window.BUILDER && GROUPS.some(g => (window.BUILDER[g] || []).some(o => map[o.id] && (o.available !== false) !== (map[o.id] === "available"))));
 
   // 1) Apply the last known stock immediately, so pages render correctly on first paint.
   applyProducts(read());

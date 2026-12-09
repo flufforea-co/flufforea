@@ -1,7 +1,7 @@
 // Custom bouquet builder: selections -> live price -> one cart item.
 (() => {
   const D = window.BUILDER;
-  const fresh = () => ({ stems: {}, wrap: D.wraps[0].id, extras: new Set(), note: "" });
+ const fresh = () => ({ stems: {}, wrap: (D.wraps.find(w => w.available !== false) || D.wraps[0]).id, extras: new Set(), note: "" });
   let state = fresh();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const stems = () => Object.values(state.stems).reduce((a, b) => a + b, 0);
@@ -33,12 +33,13 @@
       </div>
     </div>`).join("");
 
-  $("#wrap-list").innerHTML = D.wraps.map((w, i) => `
-    <label class="opt"><input type="radio" name="wrap" value="${w.id}" ${i === 0 ? "checked" : ""}>
-      <span class="sw" style="background:${w.color}"></span>${esc(w.name)}<span class="px">${w.price ? "+" + money(w.price) : "Free"}</span></label>`).join("");
+  const offStyle = o => o.available === false ? 'style="opacity:.5;cursor:not-allowed"' : "";
+  $("#wrap-list").innerHTML = D.wraps.map(w => `
+    <label class="opt" ${offStyle(w)}><input type="radio" name="wrap" value="${w.id}" ${w.id === state.wrap ? "checked" : ""} ${w.available === false ? "disabled" : ""}>
+      <span class="sw" style="background:${w.color}"></span>${esc(w.name)}<span class="px">${w.available === false ? "Sold out" : w.price ? "+" + money(w.price) : "Free"}</span></label>`).join("");
 
   $("#extra-list").innerHTML = D.extras.map(x => `
-    <label class="opt"><input type="checkbox" value="${x.id}">${esc(x.name)}<span class="px">+${money(x.price)}</span></label>`).join("");
+    <label class="opt" ${offStyle(x)}><input type="checkbox" value="${x.id}" ${x.available === false ? "disabled" : ""}>${esc(x.name)}<span class="px">${x.available === false ? "Sold out" : "+" + money(x.price)}</span></label>`).join("");
 
   $("#note").maxLength = D.noteMax;
   $("#note-max").textContent = D.noteMax;
@@ -89,7 +90,7 @@
   function reset() {
     state = fresh();
     $("#note").value = "";
-    document.querySelector('input[name="wrap"]').checked = true;
+    const wr = document.querySelector(`input[name="wrap"][value="${state.wrap}"]`); if (wr) wr.checked = true;
     document.querySelectorAll("#extra-list input").forEach(i => i.checked = false);
     update();
   }
