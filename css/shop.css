@@ -1,0 +1,33 @@
+.shop-page{padding:110px 0 5rem;min-height:80vh}
+.page-title{font-size:clamp(2.4rem,6vw,3.6rem)}
+.toolbar{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{border:1px solid var(--beige);background:#fff;color:var(--ink);font:400 .88rem var(--sans);padding:.5rem 1.2rem;border-radius:999px;cursor:pointer;transition:.25s var(--ease)}
+.chip:hover{border-color:var(--sage)}
+.chip.active{background:var(--sage-dark);border-color:var(--sage-dark);color:#fff}
+.tools{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.tools input[type=search],.tools select{font:300 .9rem var(--sans);padding:.55rem 1rem;border:1px solid var(--beige);border-radius:999px;background:#fff;color:var(--ink)}
+.tools input:focus,.tools select:focus{outline:2px solid var(--blush-deep);outline-offset:1px}
+.check{font-size:.88rem;display:flex;align-items:center;gap:.4rem;cursor:pointer}
+#result-count{margin-bottom:1.2rem}
+#shop-grid .card{cursor:pointer;animation:rise .5s var(--ease) both}
+.empty{text-align:center;padding:4rem 0;color:var(--muted)}.empty p{margin-bottom:1rem}
+.empty[hidden],.modal[hidden]{display:none}
+
+/* Modal */
+body.no-scroll{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:1rem}
+.modal-backdrop{position:absolute;inset:0;background:rgba(61,53,50,.5);backdrop-filter:blur(3px);animation:fade .25s}
+.modal-panel{position:relative;background:var(--white);border-radius:var(--radius);width:min(820px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;animation:rise .35s var(--ease)}
+.modal-x{position:absolute;top:10px;right:14px;z-index:2;background:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:1.5rem;cursor:pointer;line-height:1;box-shadow:var(--shadow)}
+.modal-img{min-height:320px;background:linear-gradient(160deg,var(--blush),var(--beige));display:grid;place-items:center;font-size:6rem;position:relative}
+.modal-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.modal-info{padding:2rem 1.8rem;display:flex;flex-direction:column;align-items:flex-start;gap:.7rem}
+.modal .badge{position:static;background:var(--cream)}
+.m-price{font:500 1.6rem var(--serif)}.m-desc{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:1rem;border:1px solid var(--beige);border-radius:999px;padding:.2rem .5rem}
+.qty button{width:34px;height:34px;border:0;background:none;font-size:1.2rem;cursor:pointer;border-radius:50%}
+.qty button:hover{background:var(--cream)}
+.qty span{min-width:1.5rem;text-align:center}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){.modal-panel{grid-template-columns:1fr}.modal-img{min-height:220px}.tools{width:100%}.tools input[type=search]{flex:1;min-width:140px}}
