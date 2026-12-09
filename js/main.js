@@ -35,8 +35,7 @@ function observeReveals() {
 
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-brand]").forEach(e => e.textContent = SHOP.name);
-  document.title = `${SHOP.name} | Boutique Florist`;
-  $("#year").textContent = new Date().getFullYear();
+document.title = document.title.includes(SHOP.name) ? document.title : (document.title === "Boutique Florist" ? `${SHOP.name} | Boutique Florist` : `${document.title} | ${SHOP.name}`);  $("#year").textContent = new Date().getFullYear();
 
   renderProducts("#featured-grid", PRODUCTS.filter(p => p.featured));
   renderProducts("#best-grid", PRODUCTS.filter(p => p.bestseller));

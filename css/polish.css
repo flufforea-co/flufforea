@@ -1,0 +1,11 @@
+/* Phase 6 polish: accessibility and small fixes. Loaded after styles.css. */
+:focus-visible{outline:2px solid var(--sage-dark);outline-offset:3px;border-radius:4px}
+.btn:focus-visible,.chip:focus-visible{outline-offset:2px}
+/* White text on blush was low contrast: use dark text on the cart badge */
+.cart-count{color:var(--ink)}
+/* Keep the closed mobile menu out of keyboard/screen-reader reach */
+@media(max-width:800px){
+  .menu{visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{visibility:visible;transition:transform .4s var(--ease),visibility 0s}
+}
+@media print{.header,.toast,.mbar,.burger{display:none!important}body{background:#fff}}

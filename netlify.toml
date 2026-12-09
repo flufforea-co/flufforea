@@ -1,0 +1,19 @@
+# Netlify settings (free plan). Static site: no build step.
+[build]
+  publish = "."
+
+# Basic security headers for every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Images change rarely: cache for a day. (CSS/JS are left on Netlify's default
+# revalidation so your edits show up right after you deploy.)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
