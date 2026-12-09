@@ -1,6 +1,6 @@
 // Shop settings: edit this file to rebrand. No other file needs changing.
 window.SHOP = {
-  name: "Bloom & Co.",            // TODO: replace with her real brand name
+  name: "Fluffore.Co",            // TODO: replace with her real brand name
   tagline: "Hand-wrapped blooms, made with love",
   whatsapp: "60123456789",        // country code + number, no "+" or spaces
   currency: "RM",
