@@ -2,7 +2,7 @@
 window.SHOP = {
   name: "Flufforea.Co",            // TODO: replace with her real brand name
   tagline: "Hand-wrapped blooms, made with love",
-  whatsapp: "60123456789",        // country code + number, no "+" or spaces
+  whatsapp: "601163420435",        // country code + number, no "+" or spaces
   currency: "RM",
   instagram: "https://instagram.com/",
   location: "Seri Iskandar, Perak"

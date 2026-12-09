@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+  <header id="header" class="header scrolled">
+    <div class="container nav">
+      <a href="index.html" class="logo" data-brand>Bloom &amp; Co.</a>
+      <nav id="nav-menu" class="menu" aria-label="Main">
+        <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="builder.html">Build a Bouquet</a><a href="index.html#about">About</a>
+      </nav>
+      <a href="cart.html" class="cart-link" aria-label="Cart">🛍 <span id="cart-count" class="cart-count">0</span></a>
+      <button id="nav-toggle" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="co-page">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Last step</p><h1 class="page-title">Checkout</h1></div>
+      <div id="dev-warn" class="dev-warn" hidden></div>
+
+      <div id="co-empty" class="empty" hidden>
+        <p class="big">🌷</p><p>Your cart is empty.</p>
+        <a href="shop.html" class="btn">Browse the Shop</a>
+      </div>
+      <div id="co-blocked" class="empty" hidden>
+        <p>Some items in your cart are no longer available.</p>
+        <a href="cart.html" class="btn">Review Cart</a>
+      </div>
+
+      <div id="co-wrap" class="co-layout" hidden>
+        <div>
+          <form id="co-form" novalidate>
+            <section class="card-box"><h2>1. Your details</h2>
+              <div class="field"><label for="c-name">Your name *</label><input id="c-name" autocomplete="name"><small class="err" data-for="c-name"></small></div>
+              <div class="field"><label for="c-phone">Phone / WhatsApp number *</label><input id="c-phone" type="tel" autocomplete="tel" placeholder="e.g. 012-345 6789"><small class="err" data-for="c-phone"></small></div>
+              <label class="check"><input id="is-gift" type="checkbox"> This is a gift for someone else</label>
+              <div id="recipient" hidden>
+                <div class="field"><label for="r-name">Recipient's name *</label><input id="r-name"><small class="err" data-for="r-name"></small></div>
+                <div class="field"><label for="r-phone">Recipient's phone *</label><input id="r-phone" type="tel"><small class="err" data-for="r-phone"></small></div>
+              </div>
+            </section>
+
+            <section class="card-box"><h2>2. Delivery or pickup</h2>
+              <div class="seg">
+                <label class="opt"><input type="radio" name="method" value="delivery" checked><span>🛵 Delivery</span></label>
+                <label class="opt"><input type="radio" name="method" value="pickup"><span>🏪 Self-pickup</span></label>
+              </div>
+              <div id="delivery-fields">
+                <div class="field"><label for="zone">Delivery area *</label><select id="zone"></select><small class="err" data-for="zone"></small></div>
+                <div class="field"><label for="address">Delivery address *</label><textarea id="address" rows="3" placeholder="House no., street, area, postcode"></textarea><small class="err" data-for="address"></small></div>
+              </div>
+              <div id="pickup-info" class="note" hidden></div>
+              <div class="two">
+                <div class="field"><label for="date">Preferred date *</label><input id="date" type="date"><small class="err" data-for="date"></small></div>
+                <div class="field"><label for="time">Preferred time *</label><select id="time"></select><small class="err" data-for="time"></small></div>
+              </div>
+              <div class="field"><label for="notes">Special instructions</label><textarea id="notes" rows="2" placeholder="Colour preferences, gate code, call on arrival..."></textarea></div>
+            </section>
+
+            <section class="card-box"><h2>3. Confirm</h2>
+              <label class="check"><input id="agree" type="checkbox"> I understand my order is only confirmed after I send my payment receipt on WhatsApp and the shop verifies it. *</label>
+              <small class="err" data-for="agree"></small>
+              <button class="btn" type="submit">Place Order on WhatsApp</button>
+            </section>
+          </form>
+
+          <section id="co-done" class="card-box done" hidden>
+            <p class="big">💌</p><h2>Your order is ready to send</h2>
+            <p>Order reference: <strong id="o-ref"></strong></p>
+            <ol class="steps">
+              <li>Tap <strong>Open WhatsApp</strong> and press send. If it didn't open by itself, use the button below.</li>
+              <li>Pay using the bank or DuitNow details, then send your receipt screenshot in the same chat.</li>
+              <li>Your order is confirmed once the shop checks your payment manually.</li>
+            </ol>
+            <div class="actions">
+              <a id="wa-link" class="btn" target="_blank" rel="noopener">Open WhatsApp</a>
+              <button id="copy-msg" class="btn btn-ghost" type="button">Copy order message</button>
+            </div>
+            <details><summary>Preview message</summary><pre id="msg-preview"></pre></details>
+            <div class="actions">
+              <button id="sent" class="btn btn-sm" type="button">I've sent my order (clear cart)</button>
+              <button id="edit" class="btn btn-ghost btn-sm" type="button">&larr; Edit order</button>
+            </div>
+          </section>
+
+          <section id="co-thanks" class="card-box done" hidden>
+            <p class="big">🌸</p><h2>Thank you!</h2>
+            <p>We'll reply on WhatsApp once your payment is verified.</p>
+            <a href="index.html" class="btn">Back to Home</a>
+          </section>
+        </div>
+
+        <aside class="side">
+          <div class="card-box"><h2>Order summary</h2>
+            <ul id="o-items" class="o-items"></ul>
+            <div class="row"><span>Subtotal</span><span id="o-sub"></span></div>
+            <div class="row"><span>Delivery</span><span id="o-fee"></span></div>
+            <div class="row total"><span>Total</span><strong id="o-total"></strong></div>
+          </div>
+          <div class="card-box pay"><h2>Payment</h2>
+            <p class="small">Pay by bank transfer or DuitNow QR, then send your receipt screenshot in WhatsApp. Receipts are checked manually; payment is not verified automatically.</p>
+            <div class="bank">
+              <div><span class="small">Bank</span><strong id="b-bank"></strong></div>
+              <div><span class="small">Account name</span><strong id="b-name"></strong></div>
+              <div><span class="small">Account number</span><strong id="b-num"></strong> <button class="rm" id="copy-acc" type="button">Copy</button></div>
+            </div>
+            <img id="qr" class="qr" alt="DuitNow QR code" hidden>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container center"><p class="logo" data-brand>Bloom &amp; Co.</p>
+    <p class="small">&copy; <span id="year"></span> <span data-brand></span>. Handcrafted with love.</p></div></footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/checkout-config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
