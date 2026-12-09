@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hand-wrapped fresh and soap flower bouquets. Order easily via WhatsApp.">
+  <title>Boutique Florist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="header" class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo" data-brand>Bloom &amp; Co.</a>
+      <nav id="nav-menu" class="menu" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="builder.html">Build a Bouquet</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <a href="cart.html" class="cart-link" aria-label="Cart">🛍 <span id="cart-count" class="cart-count">0</span></a>
+      <button id="nav-toggle" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Fresh &amp; soap flower boutique</p>
+        <h1>Blooms wrapped<br><em>with love</em></h1>
+        <p class="lead">Thoughtfully handcrafted bouquets for birthdays, graduations and every little moment worth celebrating.</p>
+        <div class="hero-cta">
+          <a href="shop.html" class="btn">Shop Now</a>
+          <a href="builder.html" class="btn btn-ghost">Build Your Own</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container narrow center reveal">
+        <p class="eyebrow">Our story</p>
+        <h2>Small batch. Big heart.</h2>
+        <p>Every bouquet is arranged by hand, wrapped with care and finished with a personal note. Choose from our signature designs or create something completely your own.</p>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head reveal"><p class="eyebrow">Curated for you</p><h2>Featured Bouquets</h2></div>
+        <div id="featured-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal"><p class="eyebrow">Loved by customers</p><h2>Best Sellers</h2></div>
+        <div id="best-grid" class="grid"></div>
+        <div class="center" style="margin-top:2.5rem"><a href="shop.html" class="btn btn-ghost">View Full Catalogue</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container center">
+      <p class="logo" data-brand>Bloom &amp; Co.</p>
+      <p>Order via WhatsApp &middot; Delivery &amp; self-pickup available</p>
+      <p class="small">&copy; <span id="year"></span> <span data-brand></span>. Handcrafted with love.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
