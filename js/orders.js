@@ -74,5 +74,5 @@ window.Orders = (() => {
     const qr = $("#qr"); qr.onload = () => qr.hidden = false; qr.onerror = () => qr.hidden = true; qr.src = C.duitnowQr;
     $("#copy-acc").addEventListener("click", () => copy(C.bank.accountNumber, "Account number copied"));
   }
-  return { configured: () => !!endpoint(), send, lastOrder, saveLast, wireUpload, renderPayment, copy };
+  return { configured: () => !!endpoint(), prepare, send, lastOrder, saveLast, wireUpload, renderPayment, copy };
 })();

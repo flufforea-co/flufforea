@@ -1,4 +1,5 @@
-// Checkout: validate, save the order to the shop's Google Sheet, then show payment + receipt upload.
+// Checkout: validate, show payment (QR/account) + receipt upload, save order and receipt together
+// to the shop's Google Sheet, then show a receipt slip.
 (() => {
   const C = window.CHECKOUT, items = Cart.all();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -25,13 +26,13 @@
   const pad = n => String(n).padStart(2, "0"), d0 = new Date(); d0.setDate(d0.getDate() + C.leadDays);
   const minDate = `${d0.getFullYear()}-${pad(d0.getMonth() + 1)}-${pad(d0.getDate())}`;
   $("#date").min = minDate;
-  $("#ig-help").href = SHOP.instagram;
+  Orders.renderPayment();
 
   // ---- Totals
-  const zone = () => C.deliveryZones[+$("#zone").value];
+  const zone = () => $("#zone").value === "" ? undefined : C.deliveryZones[+$("#zone").value];   // "" must NOT fall back to the first area
   function fee() {
     if (method() === "pickup") return { amt: 0, label: "Free (pickup)" };
-    const z = zone(); if (!z) return { amt: 0, label: "Select area" };
+    const z = zone(); if (!z) return { amt: 0, label: "Select area", none: true };
     return z.confirm ? { amt: 0, label: "To be confirmed", tbc: true } : { amt: z.fee, label: money(z.fee) };
   }
   function renderSummary() {
@@ -39,7 +40,18 @@
       `<small>${it.custom.flowers.map(f => `${f.qty} × ${esc(f.name)}`).join(", ")}</small>` : ""}</span><span>${money(it.price * it.qty)}</span></li>`).join("");
     const f = fee(), sub = Cart.subtotal();
     $("#o-sub").textContent = money(sub); $("#o-fee").textContent = f.label; $("#o-total").textContent = money(sub + f.amt);
+    $("#due").textContent = f.none ? "—" : money(sub + f.amt);
+    $("#due-note").textContent = f.none ? "Choose your delivery area above to see the total."
+      : f.tbc ? "Delivery fee for this area is confirmed after ordering. Please pay the items total now." : "";
   }
+
+  // ---- Receipt preview
+  $("#file").addEventListener("change", () => {
+    const f = $("#file").files[0], box = $("#file-preview"), img = $("#file-thumb");
+    box.hidden = !f; img.hidden = true; if (!f) return;
+    $("#file-name").textContent = `${f.name} (${(f.size / 1024).toFixed(0)} KB)`;
+    if (f.type.startsWith("image/")) { img.src = URL.createObjectURL(f); img.hidden = false; }
+  });
 
   // ---- Validation
   const contactOk = () => cmethod() === "instagram" ? /^@?[A-Za-z0-9._]{1,30}$/.test(v("c-contact")) : digits(v("c-contact")) >= 9 && digits(v("c-contact")) <= 15;
@@ -57,6 +69,9 @@
     }
     if (!v("date")) e.date = "Please choose a date."; else if (v("date") < minDate) e.date = "Earliest available date is " + minDate + ".";
     if (!v("time")) e.time = "Please choose a time.";
+    const f = $("#file").files[0];
+    if (!f) e.file = "Please attach your payment receipt.";
+    else if (!f.type.startsWith("image/") && f.type !== "application/pdf") e.file = "Please upload a JPG, PNG or PDF.";
     if (!$("#agree").checked) e.agree = "Please tick to continue.";
     return e;
   }
@@ -86,6 +101,33 @@
     };
   }
 
+  // ---- Receipt slip (shown after the order is saved)
+  const fmtDate = s => new Date(s + "T00:00:00").toLocaleDateString("en-MY", { day: "numeric", month: "short", year: "numeric" });
+  function showSlip(ref, d) {
+    const now = new Date().toLocaleString("en-MY", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+    const orderHtml = items.map(it => `${esc(it.name)} × ${it.qty} — ${money(it.price * it.qty)}` +
+      (it.custom ? `<small>${it.custom.flowers.map(f => `${f.qty} × ${esc(f.name)}`).join(", ")} · ${esc(it.custom.wrap)}${it.custom.extras.length ? " · " + it.custom.extras.map(esc).join(", ") : ""}</small>` : "")).join("<br>");
+    const msgs = items.filter(it => it.custom && it.custom.message).map(it => it.custom.message);
+    const tbc = d.deliveryFee === "TBC";
+    const rows = [["Date & Time", esc(now)], ["Customer", esc(`${d.name} (${d.contact})`)]];
+    if (d.gift) rows.push(["Receiver", esc(d.recipientName + (d.recipientPhone ? ` (${d.recipientPhone})` : ""))]);
+    rows.push(["Handover", d.method === "delivery" ? esc(`Delivery (${d.area})`) : "Self-pickup"]);
+    rows.push([d.method === "delivery" ? "Address" : "Pickup at", esc(d.method === "delivery" ? d.address : C.pickup.address)]);
+    rows.push(["Preferred", esc(`${fmtDate(d.date)}, ${d.time}`)]);
+    rows.push(["Order", orderHtml]);
+    if (msgs.length) rows.push(["Card Message", esc(msgs.join(" / "))]);
+    rows.push(["Payment", "Receipt received · awaiting verification"]);
+    rows.push(["Item Price", money(d.subtotal)]);
+    rows.push(["Delivery Fee", tbc ? "To be confirmed" : money(d.deliveryFee)]);
+    $("#s-ref").textContent = "Order ID: #" + ref;
+    $("#slip-rows").innerHTML = rows.map(([k, val]) => `<div class="srow"><span class="k">${k}</span><span class="val">${val}</span></div>`).join("");
+    $("#s-total").textContent = money(d.total) + (tbc ? " + delivery" : "");
+    $("#co-form").hidden = true; document.querySelector(".side").hidden = true;
+    $("#co-wrap").classList.add("slip-mode"); $("#co-slip").hidden = false;
+    $("#page-eyebrow").textContent = "Order received"; $("#page-title").textContent = "Thank you!";
+    document.querySelector(".section-head").scrollIntoView({ behavior: "smooth" });
+  }
+
   // ---- Events
   $("#is-gift").addEventListener("change", e => $("#recipient").hidden = !e.target.checked);
   document.querySelectorAll('input[name="method"]').forEach(r => r.addEventListener("change", () => {
@@ -107,20 +149,20 @@
     const box = $("#submit-err"), btn = $("#submit-btn"); box.hidden = true;
     busy = true; btn.disabled = true; btn.textContent = "Placing order…";
     try {
-      const data = payload(), res = await Orders.send(data);
+      const data = payload();
+      data.receipt = await Orders.prepare($("#file").files[0]);
+      const res = await Orders.send(data, 60000);
       if (!res.ok) throw new Error(res.error || "failed");
       Orders.saveLast({ ref: res.ref, total: data.total, at: Date.now() });
       Cart.clear();
-      $("#o-ref").textContent = res.ref;
-      $("#contact-line").textContent = `We'll contact you via ${data.contactMethod === "instagram" ? "Instagram" : "WhatsApp / phone"} (${data.contact}) to confirm your order.`;
-      Orders.renderPayment();
-      Orders.wireUpload({ getRef: () => res.ref, input: $("#file"), button: $("#up-btn"), status: $("#up-status") });
-      $("#co-form").hidden = true; $("#co-done").hidden = false;
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      showSlip(res.ref, data);
     } catch (err) {
+      const m = err.message;
       box.hidden = false;
-      box.innerHTML = err.message === "not-configured" ? "Ordering isn't set up yet. Please message us on Instagram."
-        : `${esc(err.message === "failed" || err.name === "AbortError" || err.message === "Failed to fetch" ? "We couldn't send your order. Please check your connection and try again." : err.message)} If it keeps failing, <a href="${esc(SHOP.instagram)}" target="_blank" rel="noopener" style="text-decoration:underline">message us on Instagram</a>.`;
+      box.innerHTML = m === "not-configured" ? "Ordering isn't set up yet. Please message us on Instagram."
+        : m === "type" ? "Please upload your receipt as a JPG, PNG or PDF."
+        : m === "size" ? "Your receipt file is too large (max 2 MB). Please upload a smaller screenshot."
+        : `${esc(m === "failed" || err.name === "AbortError" || m === "Failed to fetch" ? "We couldn't send your order. Please check your connection and try again." : m)} If it keeps failing, <a href="${esc(SHOP.instagram)}" target="_blank" rel="noopener" style="text-decoration:underline">message us on Instagram</a>.`;
       btn.disabled = false; btn.textContent = "Place Order"; busy = false;
     }
   });
