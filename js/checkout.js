@@ -92,9 +92,9 @@
       action: "order", website: $("#hp").value,
       name: v("c-name"), contactMethod: cmethod(), contact: ig ? "@" + v("c-contact").replace(/^@/, "") : v("c-contact"),
       gift: $("#is-gift").checked, recipientName: v("r-name"), recipientPhone: v("r-phone"),
-      items: items.map(it => ({ name: it.name, qty: it.qty, price: it.price, details: it.custom ?
+      items: items.map(it => ({ name: it.name, qty: it.qty, price: it.price, reference: it.custom && it.custom.reference ? { mime: "image/jpeg", data: it.custom.reference.data } : null, details: it.custom ?
         [it.custom.flowers.map(x => `${x.qty} x ${x.name}`).join(", "), "Wrap: " + it.custom.wrap,
-         it.custom.extras.length ? "Extras: " + it.custom.extras.join(", ") : "", it.custom.card ? "Wish card: " + it.custom.card : "", it.custom.message ? `Message: "${it.custom.message}"` : ""].filter(Boolean).join(" | ") : "" })),
+         it.custom.extras.length ? "Extras: " + it.custom.extras.join(", ") : "", it.custom.card ? "Wish card: " + it.custom.card : "", it.custom.reference ? "Reference photo attached" : "", it.custom.message ? `Message: "${it.custom.message}"` : ""].filter(Boolean).join(" | ") : "" })),
       subtotal: sub, deliveryFee: f.tbc ? "TBC" : f.amt, total: sub + f.amt,
       method: method(), area: method() === "delivery" ? zone().name : "", address: v("address"),
       date: v("date"), time: v("time"), notes: v("notes")
@@ -106,7 +106,7 @@
   function showSlip(ref, d) {
     const now = new Date().toLocaleString("en-MY", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
     const orderHtml = items.map(it => `${esc(it.name)} × ${it.qty} — ${money(it.price * it.qty)}` +
-      (it.custom ? `<small>${it.custom.flowers.map(f => `${f.qty} × ${esc(f.name)}`).join(", ")} · ${esc(it.custom.wrap)}${it.custom.extras.length ? " · " + it.custom.extras.map(esc).join(", ") : ""}</small>` : "")).join("<br>");
+      (it.custom ? `<small>${it.custom.flowers.map(f => `${f.qty} × ${esc(f.name)}`).join(", ")} · ${esc(it.custom.wrap)}${it.custom.extras.length ? " · " + it.custom.extras.map(esc).join(", ") : ""}${it.custom.reference ? " · 📎 reference photo" : ""}</small>` : "")).join("<br>");
     const msgs = items.filter(it => it.custom && it.custom.message).map(it => it.custom.message);
     const cardNames = items.filter(it => it.custom && it.custom.card).map(it => it.custom.card);
     const tbc = d.deliveryFee === "TBC";

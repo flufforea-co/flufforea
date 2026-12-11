@@ -1,7 +1,7 @@
 // Custom bouquet builder: selections -> live price -> one cart item.
 (() => {
   const D = window.BUILDER, K = window.CARDS || { maxChars: 150, items: [] };
-  const fresh = () => ({ stems: {}, wrap: (D.wraps.find(w => w.available !== false) || D.wraps[0]).id, extras: new Set(), card: null, note: "" });
+  const fresh = () => ({ stems: {}, wrap: (D.wraps.find(w => w.available !== false) || D.wraps[0]).id, extras: new Set(), card: null, note: "", ref: null });
   let state = fresh();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const stems = () => Object.values(state.stems).reduce((a, b) => a + b, 0);
@@ -43,6 +43,39 @@
 
   $("#extra-list").innerHTML = D.extras.map(x => `
     <label class="opt" ${offStyle(x)}><input type="checkbox" value="${x.id}" ${x.available === false ? "disabled" : ""}>${esc(x.name)}<span class="px">${x.available === false ? "Sold out" : "+" + money(x.price)}</span></label>`).join("");
+
+  // Reference photo (optional): shrunk in the browser (max 900px JPEG) and kept with the bouquet.
+  const b64 = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
+  function canvasShrink(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file), img = new Image(), timer = setTimeout(() => reject(new Error("timeout")), 3000);
+      img.onload = () => {
+        clearTimeout(timer);
+        try {
+          const s = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+          c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+          const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(b => b ? resolve(b) : reject(new Error("blob")), "image/jpeg", 0.75);
+        } catch (e) { reject(e); } finally { URL.revokeObjectURL(url); }
+      };
+      img.onerror = () => { clearTimeout(timer); reject(new Error("img")); };
+      img.src = url;
+    });
+  }
+  async function readRef(file) {
+    let blob;
+    try { blob = await canvasShrink(file); }
+    catch { if (file.type === "image/jpeg" && file.size <= 500 * 1024) blob = file; else throw new Error("unreadable"); }
+    const data = await b64(blob);
+    if (data.length > 800000) throw new Error("big");
+    return { data };
+  }
+  const refMsg = m => { $("#ref-err").textContent = m || ""; };
+  function paintRef() {
+    $("#ref-preview").hidden = !state.ref;
+    if (state.ref) $("#ref-img").src = "data:image/jpeg;base64," + state.ref.data;
+    $("#ref-file").value = "";
+  }
 
   // Wish card picker: "No card" + every design. The message is written on the chosen card.
   $("#note").maxLength = K.maxChars;
@@ -88,6 +121,9 @@
 
   function addToCart() {
     if (stems() < D.minStems) return;
+    if (JSON.stringify(Cart.all()).length + (state.ref ? state.ref.data.length : 0) > 3500000) {
+      toast("Your cart already holds a lot of photos. Please remove one first."); return;
+    }
     const { total } = calc();
     const w = D.wraps.find(x => x.id === state.wrap);
     Cart.add({
@@ -101,7 +137,8 @@
         extras: D.extras.filter(x => state.extras.has(x.id)).map(x => x.name),
         card: card() ? card().name : "",
         cardId: card() ? card().id : "",
-        message: card() ? state.note.trim() : ""
+        message: card() ? state.note.trim() : "",
+        reference: state.ref ? { data: state.ref.data } : null
       }
     });
     toast("Custom bouquet added to cart 💐");
@@ -110,7 +147,7 @@
 
   function reset() {
     state = fresh();
-    $("#note").value = ""; shown = null;
+    $("#note").value = ""; shown = null; state.ref = null; refMsg(""); paintRef();
     const wr = document.querySelector(`input[name="wrap"][value="${state.wrap}"]`); if (wr) wr.checked = true;
     document.querySelectorAll("#extra-list input").forEach(i => i.checked = false);
     renderPicker(); update();
@@ -126,6 +163,14 @@
   $("#extra-list").addEventListener("change", e => {
     e.target.checked ? state.extras.add(e.target.value) : state.extras.delete(e.target.value); update();
   });
+  $("#ref-file").addEventListener("change", async e => {
+    const f = e.target.files[0]; if (!f) return; refMsg("");
+    if (!f.type.startsWith("image/")) return refMsg("Please choose a photo (JPG, PNG or WebP).");
+    if (f.size > 15 * 1024 * 1024) return refMsg("That photo is too large. Please choose one under 15 MB.");
+    try { state.ref = await readRef(f); paintRef(); }
+    catch { refMsg("Sorry, we couldn't read that photo. Please try a JPG or PNG."); }
+  });
+  $("#ref-remove").addEventListener("click", () => { state.ref = null; refMsg(""); paintRef(); });
   $("#card-list").addEventListener("click", e => {
     const t = e.target.closest("[data-card]"); if (!t) return;
     state.card = t.dataset.card || null;

@@ -17,6 +17,7 @@
     if (c.card) parts.push(`Wish card: ${esc(c.card)}`);
     let html = parts.join("<br>");
     if (c.message) html += `<em>“${esc(c.message)}”</em>`;
+    if (c.reference && /^[A-Za-z0-9+\/=]+$/.test(c.reference.data || "")) html += `<img alt="Reference photo" src="data:image/jpeg;base64,${c.reference.data}" style="width:56px;height:70px;object-fit:cover;border-radius:8px;margin-top:.4rem;display:block">`;
     return `<div class="meta">${html}</div>`;
   }
 

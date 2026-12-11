@@ -19,3 +19,11 @@
 .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2rem}
 .cshow{display:grid;gap:.5rem;justify-items:center;text-align:center}
 .cshow .wcard{max-width:300px}
+
+/* reference photo (builder step 5) */
+.step input[type=file]{width:100%;padding:.6rem;border:1px dashed var(--blush-deep);border-radius:12px;background:var(--cream);font:300 .9rem var(--sans)}
+.ref-err{color:#b5524f;font-size:.85rem;display:block;min-height:1.2em}
+.ref-preview{display:flex;align-items:center;gap:1rem}
+.ref-preview[hidden]{display:none}
+.ref-preview img{width:110px;height:140px;object-fit:cover;border-radius:12px;border:1px solid var(--beige)}
+.ref-preview .rm{background:none;border:0;color:var(--sage-dark);text-decoration:underline;cursor:pointer;font:300 .9rem var(--sans)}
