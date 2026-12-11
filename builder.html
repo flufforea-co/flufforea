@@ -3,32 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#fbf6ef">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Flufforea.Co | Boutique Florist">
-<meta property="og:description" content="Hand-wrapped fresh and soap flower bouquets. Order easily online.">
-<meta property="og:image" content="https://flufforea.netlify.app/assets/images/og-image.jpg">
-<meta property="og:url" content="https://flufforea.netlify.app/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/polish.css">
-  <meta name="description" content="Design your own bouquet: choose flowers, wrapping, extras and a personal message.">
+  <meta name="description" content="Design your own bouquet: choose flowers, wrapping, extras and a personalised wish card.">
   <title>Build a Bouquet</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#fbf6ef">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flufforea.Co | Boutique Florist">
+  <meta property="og:description" content="Custom hand-wrapped bouquets with personalised wish cards. Order easily online.">
+  <meta property="og:image" content="https://flufforea.netlify.app/assets/images/og-image.jpg">
+  <meta property="og:url" content="https://flufforea.netlify.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/polish.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/builder.css">
+  <link rel="stylesheet" href="css/cards.css">
 </head>
 <body>
   <header id="header" class="header scrolled">
     <div class="container nav">
       <a href="index.html" class="logo" data-brand>Bloom &amp; Co.</a>
       <nav id="nav-menu" class="menu" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="shop.html">Shop</a>
-        <a href="builder.html" aria-current="page">Build a Bouquet</a>
-        <a href="index.html#about">About</a>
+        <a href="index.html">Home</a><a href="builder.html" class="nav-cta" aria-current="page">Build Your Bouquet</a><a href="gallery.html">Gallery</a><a href="cards.html">Wish Cards</a><a href="index.html#about">About</a>
       </nav>
       <a href="cart.html" class="cart-link" aria-label="Cart">🛍 <span id="cart-count" class="cart-count">0</span></a>
       <button id="nav-toggle" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
@@ -38,7 +36,7 @@
   <main class="builder-page">
     <div class="container">
       <div class="section-head"><p class="eyebrow">Made just for them</p><h1 class="page-title">Build Your Bouquet</h1>
-        <p class="small">Pick your blooms, wrapping and a message. The price is an estimate; we confirm the final total on WhatsApp.</p></div>
+        <p class="small">Pick your blooms, wrapping and a wish card. The price updates as you build.</p></div>
 
       <div class="builder">
         <div class="steps">
@@ -52,9 +50,14 @@
           <section class="step"><h2><span>3</span> Add extras <small>(optional)</small></h2>
             <div id="extra-list" class="opt-grid"></div></section>
 
-          <section class="step"><h2><span>4</span> Personal message <small>(optional)</small></h2>
-            <textarea id="note" aria-label="Personal message" rows="3" placeholder="Happy birthday! Wishing you a beautiful year ahead..."></textarea>
-            <p class="small right"><span id="note-count">0</span> / <span id="note-max"></span></p></section>
+          <section class="step"><h2><span>4</span> Wish card <small>(optional)</small></h2>
+            <p class="hint">Pick a card and we'll write your message on it.</p>
+            <div id="card-list" class="card-picker"></div>
+            <div id="card-write" class="card-write" hidden>
+              <div id="card-preview"></div>
+              <textarea id="note" rows="3" aria-label="Personal message" placeholder="Happy birthday! Wishing you a beautiful year ahead..."></textarea>
+              <p class="small right"><span id="note-count">0</span> / <span id="note-max"></span></p>
+            </div></section>
         </div>
 
         <aside class="summary" aria-label="Bouquet summary">
@@ -86,6 +89,8 @@
   <script src="js/cart.js"></script>
   <script src="js/main.js"></script>
   <script src="js/builder-data.js"></script>
+  <script src="js/cards-data.js"></script>
+  <script src="js/cards.js"></script>
   <script src="js/builder.js"></script>
 </body>
 </html>

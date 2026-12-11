@@ -14,6 +14,7 @@
     parts.push(c.flowers.map(f => `${f.qty} × ${esc(f.name)}`).join(", "));
     parts.push(`Wrap: ${esc(c.wrap)}`);
     if (c.extras.length) parts.push(`Extras: ${c.extras.map(esc).join(", ")}`);
+    if (c.card) parts.push(`Wish card: ${esc(c.card)}`);
     let html = parts.join("<br>");
     if (c.message) html += `<em>“${esc(c.message)}”</em>`;
     return `<div class="meta">${html}</div>`;

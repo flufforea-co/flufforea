@@ -94,7 +94,7 @@
       gift: $("#is-gift").checked, recipientName: v("r-name"), recipientPhone: v("r-phone"),
       items: items.map(it => ({ name: it.name, qty: it.qty, price: it.price, details: it.custom ?
         [it.custom.flowers.map(x => `${x.qty} x ${x.name}`).join(", "), "Wrap: " + it.custom.wrap,
-         it.custom.extras.length ? "Extras: " + it.custom.extras.join(", ") : "", it.custom.message ? `Card: "${it.custom.message}"` : ""].filter(Boolean).join(" | ") : "" })),
+         it.custom.extras.length ? "Extras: " + it.custom.extras.join(", ") : "", it.custom.card ? "Wish card: " + it.custom.card : "", it.custom.message ? `Message: "${it.custom.message}"` : ""].filter(Boolean).join(" | ") : "" })),
       subtotal: sub, deliveryFee: f.tbc ? "TBC" : f.amt, total: sub + f.amt,
       method: method(), area: method() === "delivery" ? zone().name : "", address: v("address"),
       date: v("date"), time: v("time"), notes: v("notes")
@@ -108,6 +108,7 @@
     const orderHtml = items.map(it => `${esc(it.name)} × ${it.qty} — ${money(it.price * it.qty)}` +
       (it.custom ? `<small>${it.custom.flowers.map(f => `${f.qty} × ${esc(f.name)}`).join(", ")} · ${esc(it.custom.wrap)}${it.custom.extras.length ? " · " + it.custom.extras.map(esc).join(", ") : ""}</small>` : "")).join("<br>");
     const msgs = items.filter(it => it.custom && it.custom.message).map(it => it.custom.message);
+    const cardNames = items.filter(it => it.custom && it.custom.card).map(it => it.custom.card);
     const tbc = d.deliveryFee === "TBC";
     const rows = [["Date & Time", esc(now)], ["Customer", esc(`${d.name} (${d.contact})`)]];
     if (d.gift) rows.push(["Receiver", esc(d.recipientName + (d.recipientPhone ? ` (${d.recipientPhone})` : ""))]);
@@ -115,6 +116,7 @@
     rows.push([d.method === "delivery" ? "Address" : "Pickup at", esc(d.method === "delivery" ? d.address : C.pickup.address)]);
     rows.push(["Preferred", esc(`${fmtDate(d.date)}, ${d.time}`)]);
     rows.push(["Order", orderHtml]);
+    if (cardNames.length) rows.push(["Wish Card", esc(cardNames.join(", "))]);
     if (msgs.length) rows.push(["Card Message", esc(msgs.join(" / "))]);
     rows.push(["Payment", "Receipt received · awaiting verification"]);
     rows.push(["Item Price", money(d.subtotal)]);

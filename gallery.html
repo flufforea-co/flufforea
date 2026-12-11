@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bouquets we've made with love.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#fbf6ef">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flufforea.Co | Boutique Florist">
+  <meta property="og:description" content="Custom hand-wrapped bouquets with personalised wish cards. Order easily online.">
+  <meta property="og:image" content="https://flufforea.netlify.app/assets/images/og-image.jpg">
+  <meta property="og:url" content="https://flufforea.netlify.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/polish.css">
+  <title>Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+  <header id="header" class="header scrolled">
+    <div class="container nav">
+      <a href="index.html" class="logo" data-brand>Bloom &amp; Co.</a>
+      <nav id="nav-menu" class="menu" aria-label="Main">
+        <a href="index.html">Home</a><a href="builder.html" class="nav-cta">Build Your Bouquet</a><a href="gallery.html" aria-current="page">Gallery</a><a href="cards.html">Wish Cards</a><a href="index.html#about">About</a>
+      </nav>
+      <a href="cart.html" class="cart-link" aria-label="Cart">🛍 <span id="cart-count" class="cart-count">0</span></a>
+      <button id="nav-toggle" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="gallery-page">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Bouquets we've made with love</p><h1 class="page-title">Our Creations</h1></div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <div class="center" style="margin-top:2.5rem"><a href="builder.html" class="btn">Build Your Own Bouquet</a></div>
+    </div>
+  </main>
+  <div id="lb" class="lb" hidden>
+    <div class="lb-bg" data-close></div>
+    <div class="lb-panel" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <div class="lb-wrap">
+        <button class="lb-x" data-close aria-label="Close">&times;</button>
+        <button class="lb-nav lb-prev" data-prev aria-label="Previous photo">&lsaquo;</button>
+        <button class="lb-nav lb-next" data-next aria-label="Next photo">&rsaquo;</button>
+        <div id="lb-img" class="lb-img"></div>
+      </div>
+      <p id="lb-cap"></p>
+      <a href="builder.html" class="btn btn-sm">I want something like this</a>
+    </div>
+  </div>
+  <footer class="footer"><div class="container center"><p class="logo" data-brand>Bloom &amp; Co.</p>
+    <p class="small">&copy; <span id="year"></span> <span data-brand></span>. Handcrafted with love.</p></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/stock.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gallery-data.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

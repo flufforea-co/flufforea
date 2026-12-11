@@ -1,10 +1,12 @@
 // Custom bouquet builder: selections -> live price -> one cart item.
 (() => {
-  const D = window.BUILDER;
- const fresh = () => ({ stems: {}, wrap: (D.wraps.find(w => w.available !== false) || D.wraps[0]).id, extras: new Set(), note: "" });
+  const D = window.BUILDER, K = window.CARDS || { maxChars: 150, items: [] };
+  const fresh = () => ({ stems: {}, wrap: (D.wraps.find(w => w.available !== false) || D.wraps[0]).id, extras: new Set(), card: null, note: "" });
   let state = fresh();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const stems = () => Object.values(state.stems).reduce((a, b) => a + b, 0);
+
+  const card = () => state.card ? Cards.find(state.card) : null;
 
   function calc() {
     const lines = [];
@@ -17,6 +19,7 @@
     const w = D.wraps.find(x => x.id === state.wrap);
     lines.push([w.name, w.price]); total += w.price;
     D.extras.filter(x => state.extras.has(x.id)).forEach(x => { lines.push([x.name, x.price]); total += x.price; });
+    const c = card(); if (c) { lines.push([`Wish card: ${c.name}`, c.price]); total += c.price; }
     if (D.assemblyFee) { lines.push(["Hand-arranging fee", D.assemblyFee]); total += D.assemblyFee; }
     return { lines, total };
   }
@@ -41,8 +44,23 @@
   $("#extra-list").innerHTML = D.extras.map(x => `
     <label class="opt" ${offStyle(x)}><input type="checkbox" value="${x.id}" ${x.available === false ? "disabled" : ""}>${esc(x.name)}<span class="px">${x.available === false ? "Sold out" : "+" + money(x.price)}</span></label>`).join("");
 
-  $("#note").maxLength = D.noteMax;
-  $("#note-max").textContent = D.noteMax;
+  // Wish card picker: "No card" + every design. The message is written on the chosen card.
+  $("#note").maxLength = K.maxChars;
+  $("#note-max").textContent = K.maxChars;
+  let shown = null;                          // which card the preview currently shows
+  function renderPicker() {
+    $("#card-list").innerHTML =
+      `<button type="button" class="ctile ${state.card ? "" : "active"}" data-card="" aria-pressed="${!state.card}"><span class="cnone">✕</span><span>No card</span></button>` +
+      K.items.map(c => `<button type="button" class="ctile ${state.card === c.id ? "active" : ""}" data-card="${esc(c.id)}" aria-pressed="${state.card === c.id}">${Cards.html(c, "")}<span>${esc(c.name)}</span><span class="cpx">${c.price ? "+" + money(c.price) : "Free"}</span></button>`).join("");
+  }
+  function paintCard() {
+    const c = card(); $("#card-write").hidden = !c;
+    if (!c) { shown = null; return; }
+    if (shown !== c.id) { $("#card-preview").innerHTML = Cards.html(c, ""); shown = c.id; }
+    const t = $("#card-preview .wtext");
+    t.textContent = state.note || "Your message will appear here";
+    t.classList.toggle("ph-on", !state.note);
+  }
 
   function update() {
     const n = stems(), { lines, total } = calc();
@@ -65,6 +83,7 @@
     $("#total").textContent = $("#mtotal").textContent = money(total);
     $("#add-btn").disabled = $("#madd-btn").disabled = !ok;
     $("#note-count").textContent = state.note.length;
+    paintCard();
   }
 
   function addToCart() {
@@ -80,7 +99,9 @@
         flowers: D.flowers.filter(f => state.stems[f.id]).map(f => ({ name: f.name, qty: state.stems[f.id] })),
         wrap: w.name,
         extras: D.extras.filter(x => state.extras.has(x.id)).map(x => x.name),
-        message: state.note.trim()
+        card: card() ? card().name : "",
+        cardId: card() ? card().id : "",
+        message: card() ? state.note.trim() : ""
       }
     });
     toast("Custom bouquet added to cart 💐");
@@ -89,10 +110,10 @@
 
   function reset() {
     state = fresh();
-    $("#note").value = "";
+    $("#note").value = ""; shown = null;
     const wr = document.querySelector(`input[name="wrap"][value="${state.wrap}"]`); if (wr) wr.checked = true;
     document.querySelectorAll("#extra-list input").forEach(i => i.checked = false);
-    update();
+    renderPicker(); update();
   }
 
   document.addEventListener("click", e => {
@@ -105,9 +126,17 @@
   $("#extra-list").addEventListener("change", e => {
     e.target.checked ? state.extras.add(e.target.value) : state.extras.delete(e.target.value); update();
   });
+  $("#card-list").addEventListener("click", e => {
+    const t = e.target.closest("[data-card]"); if (!t) return;
+    state.card = t.dataset.card || null;
+    if (!state.card) { state.note = ""; $("#note").value = ""; }
+    renderPicker(); update();
+  });
   $("#note").addEventListener("input", e => { state.note = e.target.value; update(); });
   $("#add-btn").addEventListener("click", addToCart);
   $("#madd-btn").addEventListener("click", addToCart);
   $("#clear-btn").addEventListener("click", reset);
-  update();
+  const want = new URLSearchParams(location.search).get("card");   // from the Wish Cards page
+  if (want && Cards.find(want)) state.card = want;
+  renderPicker(); update();
 })();

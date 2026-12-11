@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose a wish card for your bouquet and we'll write your message on it.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#fbf6ef">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flufforea.Co | Boutique Florist">
+  <meta property="og:description" content="Custom hand-wrapped bouquets with personalised wish cards. Order easily online.">
+  <meta property="og:image" content="https://flufforea.netlify.app/assets/images/og-image.jpg">
+  <meta property="og:url" content="https://flufforea.netlify.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/polish.css">
+  <title>Wish Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+  <header id="header" class="header scrolled">
+    <div class="container nav">
+      <a href="index.html" class="logo" data-brand>Bloom &amp; Co.</a>
+      <nav id="nav-menu" class="menu" aria-label="Main">
+        <a href="index.html">Home</a><a href="builder.html" class="nav-cta">Build Your Bouquet</a><a href="gallery.html">Gallery</a><a href="cards.html" aria-current="page">Wish Cards</a><a href="index.html#about">About</a>
+      </nav>
+      <a href="cart.html" class="cart-link" aria-label="Cart">🛍 <span id="cart-count" class="cart-count">0</span></a>
+      <button id="nav-toggle" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="cards-page">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Your words, beautifully written</p><h1 class="page-title">Wish Cards</h1>
+        <p class="small">Pick a design when you build your bouquet and type your message. We'll write it on the card for you.</p></div>
+      <div id="cards-grid" class="cards-grid"></div>
+    </div>
+  </main>
+  <footer class="footer"><div class="container center"><p class="logo" data-brand>Bloom &amp; Co.</p>
+    <p class="small">&copy; <span id="year"></span> <span data-brand></span>. Handcrafted with love.</p></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/stock.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cards-data.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/cards-page.js"></script>
+</body>
+</html>

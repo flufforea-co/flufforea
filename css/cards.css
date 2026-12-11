@@ -1,0 +1,21 @@
+.wcard{position:relative;container-type:inline-size;width:100%;overflow:hidden;border-radius:12px;box-shadow:0 4px 14px rgba(120,80,70,.12)}
+.wcard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wtext{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:pre-wrap;word-break:break-word;line-height:1.35;font-size:1rem}
+.wtext.ph-on{opacity:.45;font-style:italic}
+/* builder picker */
+.card-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.8rem;margin-bottom:1rem}
+.ctile{display:grid;gap:.4rem;justify-items:center;text-align:center;border:1px solid var(--beige);background:#fff;border-radius:14px;padding:.6rem;cursor:pointer;font:300 .85rem var(--sans);color:var(--ink);transition:.25s var(--ease)}
+.ctile:hover{border-color:var(--sage)}
+.ctile.active{border-color:var(--sage-dark);background:var(--cream);box-shadow:0 0 0 1px var(--sage-dark)}
+.ctile .cnone{display:grid;place-items:center;width:100%;aspect-ratio:4/5;border-radius:10px;background:var(--cream);font-size:1.6rem;color:var(--muted)}
+.ctile .cpx{color:var(--muted);font-size:.78rem}
+.card-write{display:grid;gap:.8rem}
+.card-write .wcard{max-width:340px;margin-inline:auto}
+.card-write textarea{width:100%;font:300 1rem var(--sans);padding:.9rem 1rem;border:1px solid var(--beige);border-radius:14px;resize:vertical;color:var(--ink)}
+.card-write textarea:focus{outline:2px solid var(--blush-deep)}
+.card-write[hidden]{display:none}
+/* wish cards page */
+.cards-page{padding:110px 0 5rem}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2rem}
+.cshow{display:grid;gap:.5rem;justify-items:center;text-align:center}
+.cshow .wcard{max-width:300px}

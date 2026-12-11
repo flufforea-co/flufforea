@@ -9,3 +9,5 @@
   .menu.open{visibility:visible;transition:transform .4s var(--ease),visibility 0s}
 }
 @media print{.header,.toast,.mbar,.burger{display:none!important}body{background:#fff}}
+/* Main call-to-action in the menu (desktop only) */
+@media(min-width:801px){.menu a.nav-cta{background:var(--sage-dark);color:#fff;padding:.45rem 1.2rem;border-radius:999px}.menu a.nav-cta::after{display:none}}
