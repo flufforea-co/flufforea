@@ -42,19 +42,26 @@
         <div class="steps">
           <section class="step"><h2><span>1</span> Choose flowers</h2>
             <p class="hint" id="stem-hint"></p>
-            <div id="flower-list" class="flower-list"></div></section>
+            <p class="hint">Every bouquet is handmade, and flower availability may vary. If a flower isn't available, we'll contact you with the closest alternative before proceeding.</p>
+            <div id="flower-list" class="flower-list"></div>
+            <p class="small" style="margin-top:1rem">Want a flower that isn't listed? <a id="ask-link" href="#" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--orchid-deep)">Contact us</a> to ask about other flower options.</p></section>
 
-          <section class="step"><h2><span>2</span> Pick a wrapping</h2>
+          <section class="step"><h2><span>2</span> Pick a wrapping colour</h2>
+            <p class="hint" id="size-guide"></p>
             <div id="wrap-list" class="opt-grid"></div></section>
 
           <section class="step"><h2><span>3</span> Add extras <small>(optional)</small></h2>
             <div id="extra-list" class="opt-grid"></div></section>
 
           <section class="step"><h2><span>4</span> Wish card <small>(optional)</small></h2>
-            <p class="hint">Pick a card and we'll write your message on it.</p>
+            <p class="hint">Wish cards are RM 3 each and added to your total. Pick a card and we'll write your message on it.</p>
             <div id="card-list" class="card-picker"></div>
             <div id="card-write" class="card-write" hidden>
               <div id="card-preview"></div>
+              <div id="card-names" class="card-names" hidden>
+                <label class="small">Their name <input id="card-to" maxlength="20" placeholder="e.g. Princess"></label>
+                <label class="small">Your name <input id="card-from" maxlength="20" placeholder="e.g. Prince"></label>
+              </div>
               <textarea id="note" rows="3" aria-label="Personal message" placeholder="Happy birthday! Wishing you a beautiful year ahead..."></textarea>
               <p class="small right"><span id="note-count">0</span> / <span id="note-max"></span></p>
             </div></section>

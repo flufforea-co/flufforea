@@ -1,6 +1,6 @@
 // Checkout settings. Replace every TODO with her real details.
 window.CHECKOUT = {
-  leadDays: 1,                                   // earliest delivery = today + this many days
+  leadDays: 7,                                   // earliest delivery = today + this many days
   timeSlots: ["10am – 12pm", "12pm – 3pm", "3pm – 6pm"],
   // fee: number in RM. confirm:true = fee is agreed on WhatsApp instead.
   deliveryZones: [

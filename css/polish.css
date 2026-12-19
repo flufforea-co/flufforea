@@ -1,8 +1,6 @@
 /* Phase 6 polish: accessibility and small fixes. Loaded after styles.css. */
-:focus-visible{outline:2px solid var(--sage-dark);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--orchid);outline-offset:3px;border-radius:4px}
 .btn:focus-visible,.chip:focus-visible{outline-offset:2px}
-/* White text on blush was low contrast: use dark text on the cart badge */
-.cart-count{color:var(--ink)}
 /* Keep the closed mobile menu out of keyboard/screen-reader reach */
 @media(max-width:800px){
   .menu{visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
@@ -10,4 +8,4 @@
 }
 @media print{.header,.toast,.mbar,.burger{display:none!important}body{background:#fff}}
 /* Main call-to-action in the menu (desktop only) */
-@media(min-width:801px){.menu a.nav-cta{background:var(--sage-dark);color:#fff;padding:.45rem 1.2rem;border-radius:999px}.menu a.nav-cta::after{display:none}}
+@media(min-width:801px){.menu a.nav-cta{background:var(--orchid);color:#fff;padding:.45rem 1.2rem;border-radius:999px}.menu a.nav-cta:hover{background:var(--plum)}.menu a.nav-cta::after{display:none}}

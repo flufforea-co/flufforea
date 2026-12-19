@@ -27,3 +27,31 @@
 .ref-preview[hidden]{display:none}
 .ref-preview img{width:110px;height:140px;object-fit:cover;border-radius:12px;border:1px solid var(--beige)}
 .ref-preview .rm{background:none;border:0;color:var(--sage-dark);text-decoration:underline;cursor:pointer;font:300 .9rem var(--sans)}
+
+.other-flower{display:grid;gap:.3rem;margin-top:1rem}
+.other-flower input{font:300 1rem var(--sans);padding:.7rem 1rem;border:1px solid var(--beige);border-radius:12px;width:100%}
+
+/* wish cards with name boxes (e.g. "Dear ..." and "Love, ...") */
+.card-names{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.card-names[hidden],.card-names label[hidden]{display:none}
+.card-names label{display:grid;gap:.3rem}
+.card-names input{font:400 1rem var(--serif);padding:.65rem .9rem;border:1px solid var(--beige);border-radius:12px;color:var(--ink);width:100%}
+.card-names input:focus{outline:2px solid var(--orchid)}
+.card-write .wcard[style*="16 / 9"]{max-width:520px}
+@media(max-width:520px){.card-names{grid-template-columns:1fr}}
+
+/* cards page: tap to enlarge */
+.cview{display:block;width:100%;max-width:340px;border:0;padding:0;background:none;cursor:zoom-in;transition:transform .3s var(--ease)}
+.cview:hover{transform:translateY(-3px)}
+.cshow .wcard{max-width:none}
+.lb-panel.wide{width:min(920px,100%)}
+.lb-panel:not(.wide) #lb-card .wcard{max-width:420px;margin-inline:auto}
+.cards-grid{align-items:start}
+.cshow{align-content:start}
+.lb-panel>.btn{justify-self:center}
+
+/* flower photos in the builder (the small "Your bouquet" preview keeps its emoji) */
+.flower .em{position:relative;flex:none;width:58px;height:58px;display:grid;place-items:center;font-size:1.9rem;border-radius:12px;background:var(--lilac);overflow:hidden}
+.flower .em img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flower-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.flower .qty{flex:none}

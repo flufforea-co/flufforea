@@ -26,6 +26,9 @@
   const pad = n => String(n).padStart(2, "0"), d0 = new Date(); d0.setDate(d0.getDate() + C.leadDays);
   const minDate = `${d0.getFullYear()}-${pad(d0.getMonth() + 1)}-${pad(d0.getDate())}`;
   $("#date").min = minDate;
+  const nice = s => new Date(s + "T00:00:00").toLocaleDateString("en-MY", { day: "numeric", month: "short", year: "numeric" });
+  const notice = C.leadDays % 7 === 0 ? `${C.leadDays / 7} week${C.leadDays === 7 ? "" : "s"}` : `${C.leadDays} day${C.leadDays === 1 ? "" : "s"}`;
+  $("#date").closest(".field").insertAdjacentHTML("beforeend", `<small class="small">Earliest date: ${nice(minDate)} (${notice} notice)</small>`);
   Orders.renderPayment();
 
   // ---- Totals
@@ -67,7 +70,7 @@
       if (!zone()) e.zone = "Please choose a delivery area.";
       if (v("address").length < 10) e.address = "Please enter the full delivery address.";
     }
-    if (!v("date")) e.date = "Please choose a date."; else if (v("date") < minDate) e.date = "Earliest available date is " + minDate + ".";
+    if (!v("date")) e.date = "Please choose a date."; else if (v("date") < minDate) e.date = "Please choose " + nice(minDate) + " or later.";
     if (!v("time")) e.time = "Please choose a time.";
     const f = $("#file").files[0];
     if (!f) e.file = "Please attach your payment receipt.";
@@ -94,7 +97,7 @@
       gift: $("#is-gift").checked, recipientName: v("r-name"), recipientPhone: v("r-phone"),
       items: items.map(it => ({ name: it.name, qty: it.qty, price: it.price, reference: it.custom && it.custom.reference ? { mime: "image/jpeg", data: it.custom.reference.data } : null, details: it.custom ?
         [it.custom.flowers.map(x => `${x.qty} x ${x.name}`).join(", "), "Wrap: " + it.custom.wrap,
-         it.custom.extras.length ? "Extras: " + it.custom.extras.join(", ") : "", it.custom.card ? "Wish card: " + it.custom.card : "", it.custom.reference ? "Reference photo attached" : "", it.custom.message ? `Message: "${it.custom.message}"` : ""].filter(Boolean).join(" | ") : "" })),
+         it.custom.extras.length ? "Extras: " + it.custom.extras.join(", ") : "", it.custom.card ? "Wish card: " + it.custom.card + (it.custom.cardTo || it.custom.cardFrom ? ` (To: ${it.custom.cardTo || "-"}, From: ${it.custom.cardFrom || "-"})` : "") : "", it.custom.reference ? "Reference photo attached" : "", it.custom.other ? "Other request: " + it.custom.other : "", it.custom.message ? `Message: "${it.custom.message}"` : ""].filter(Boolean).join(" | ") : "" })),
       subtotal: sub, deliveryFee: f.tbc ? "TBC" : f.amt, total: sub + f.amt,
       method: method(), area: method() === "delivery" ? zone().name : "", address: v("address"),
       date: v("date"), time: v("time"), notes: v("notes")
@@ -108,7 +111,7 @@
     const orderHtml = items.map(it => `${esc(it.name)} × ${it.qty} — ${money(it.price * it.qty)}` +
       (it.custom ? `<small>${it.custom.flowers.map(f => `${f.qty} × ${esc(f.name)}`).join(", ")} · ${esc(it.custom.wrap)}${it.custom.extras.length ? " · " + it.custom.extras.map(esc).join(", ") : ""}${it.custom.reference ? " · 📎 reference photo" : ""}</small>` : "")).join("<br>");
     const msgs = items.filter(it => it.custom && it.custom.message).map(it => it.custom.message);
-    const cardNames = items.filter(it => it.custom && it.custom.card).map(it => it.custom.card);
+    const cardNames = items.filter(it => it.custom && it.custom.card).map(it => it.custom.card + (it.custom.cardTo || it.custom.cardFrom ? ` (To: ${it.custom.cardTo || "-"}, From: ${it.custom.cardFrom || "-"})` : ""));
     const tbc = d.deliveryFee === "TBC";
     const rows = [["Date & Time", esc(now)], ["Customer", esc(`${d.name} (${d.contact})`)]];
     if (d.gift) rows.push(["Receiver", esc(d.recipientName + (d.recipientPhone ? ` (${d.recipientPhone})` : ""))]);

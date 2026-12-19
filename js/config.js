@@ -4,6 +4,8 @@ window.SHOP = {
   tagline: "Hand-wrapped blooms, made with love",
   whatsapp: "601163420435",        // country code + number, no "+" or spaces
   currency: "RM",
-  instagram: "https://instagram.com/",
-  location: "Seri Iskandar, Perak"
+  instagram: "https://www.instagram.com/flufforea.co/",
+  tiktok: "https://www.tiktok.com/@flufforea?lang=en",
+  email: "flufforea@gmail.com",
+  location: "Kuantan, Pahang, Malaysia",
 };

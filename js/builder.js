@@ -1,12 +1,27 @@
 // Custom bouquet builder: selections -> live price -> one cart item.
 (() => {
   const D = window.BUILDER, K = window.CARDS || { maxChars: 150, items: [] };
-  const fresh = () => ({ stems: {}, wrap: (D.wraps.find(w => w.available !== false) || D.wraps[0]).id, extras: new Set(), card: null, note: "", ref: null });
+  const fresh = () => ({ stems: {}, wrap: (D.wraps.find(w => w.available !== false) || D.wraps[0]).id, extras: new Set(), card: null, note: "", to: "", from: "", ref: null });
   let state = fresh();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const stems = () => Object.values(state.stems).reduce((a, b) => a + b, 0);
 
   const card = () => state.card ? Cards.find(state.card) : null;
+
+  const sizeFor = n => D.sizes.find(s => n >= s.min && n <= s.max);
+  const rangeLabel = s => s.max >= 999 ? `${s.min}+` : `${s.min}–${s.max}`;
+
+  // Big flowers need bigger wrapping: 3 or more of these (combined) = Classic at least.
+  // Change it by adding  bulky: { ids: [...], min: 3, size: "classic" }  (or bulky: null to switch off) to builder-data.js.
+  const BULKY = "bulky" in D ? D.bulky : { ids: ["stargazer", "poppy", "peony"], min: 3, size: "classic" };
+  function wrapInfo() {
+    const base = sizeFor(stems());
+    if (BULKY && base) {
+      const count = BULKY.ids.reduce((a, id) => a + (state.stems[id] || 0), 0), t = D.sizes.find(s => s.id === BULKY.size);
+      if (count >= BULKY.min && t && base.min < t.min) return { size: t, upgraded: true };
+    }
+    return { size: base, upgraded: false };
+  }
 
   function calc() {
     const lines = [];
@@ -16,18 +31,24 @@
       if (q) { lines.push([`${q} × ${f.name}`, q * f.price]); total += q * f.price; }
     });
     if (!lines.length) return { lines, total: 0 };
+    const info = wrapInfo(), size = info.size;
+    if (size) { lines.push([info.upgraded ? `Wrapping: ${size.name} (large flowers)` : `Wrapping: ${size.name} (${rangeLabel(size)} stems)`, size.price]); total += size.price; }
     const w = D.wraps.find(x => x.id === state.wrap);
-    lines.push([w.name, w.price]); total += w.price;
+    lines.push([`Wrap colour: ${w.name}`, w.price]); total += w.price;
     D.extras.filter(x => state.extras.has(x.id)).forEach(x => { lines.push([x.name, x.price]); total += x.price; });
     const c = card(); if (c) { lines.push([`Wish card: ${c.name}`, c.price]); total += c.price; }
     if (D.assemblyFee) { lines.push(["Hand-arranging fee", D.assemblyFee]); total += D.assemblyFee; }
     return { lines, total };
   }
 
+  // Flower photos: save them as assets/images/flowers/<flower id>.jpg (e.g. rose.jpg). Until a photo exists the emoji shows.
+  // To use another file name add  image: "assets/images/flowers/my-photo.jpg"  to that flower in builder-data.js, or image: ""  for emoji only.
+  const flowerPic = f => f.image === undefined ? `assets/images/flowers/${f.id}.jpg` : f.image;
+
   // Build static controls once
   $("#flower-list").innerHTML = D.flowers.map(f => `
     <div class="flower ${f.available ? "" : "off"}">
-      <span class="em">${f.emoji}</span>
+      <span class="em">${f.emoji}${flowerPic(f) ? `<img src="${esc(flowerPic(f))}" alt="${esc(f.name)}" loading="lazy" onerror="this.remove()">` : ""}</span>
       <span class="nm">${esc(f.name)}<small>${f.available ? money(f.price) + " / stem" : "Out of stock"}</small></span>
       <div class="qty sm">
         <button type="button" data-minus="${f.id}" aria-label="Remove one ${esc(f.name)}" ${f.available ? "" : "disabled"}>&minus;</button>
@@ -84,15 +105,19 @@
   function renderPicker() {
     $("#card-list").innerHTML =
       `<button type="button" class="ctile ${state.card ? "" : "active"}" data-card="" aria-pressed="${!state.card}"><span class="cnone">✕</span><span>No card</span></button>` +
-      K.items.map(c => `<button type="button" class="ctile ${state.card === c.id ? "active" : ""}" data-card="${esc(c.id)}" aria-pressed="${state.card === c.id}">${Cards.html(c, "")}<span>${esc(c.name)}</span><span class="cpx">${c.price ? "+" + money(c.price) : "Free"}</span></button>`).join("");
+      K.items.map((c, i) => `<button type="button" class="ctile ${state.card === c.id ? "active" : ""}" data-card="${esc(c.id)}" aria-pressed="${state.card === c.id}" aria-label="Wish card ${i + 1}${c.price ? ", plus " + money(c.price) : ""}">${Cards.html(c, "")}${c.price ? `<span class="cpx">+${money(c.price)}</span>` : ""}</button>`).join("");
   }
   function paintCard() {
     const c = card(); $("#card-write").hidden = !c;
     if (!c) { shown = null; return; }
-    if (shown !== c.id) { $("#card-preview").innerHTML = Cards.html(c, ""); shown = c.id; }
-    const t = $("#card-preview .wtext");
-    t.textContent = state.note || "Your message will appear here";
-    t.classList.toggle("ph-on", !state.note);
+    if (shown !== c.id) {
+      $("#card-preview").innerHTML = Cards.html(c, {}); shown = c.id;
+      $("#note").maxLength = c.maxChars || K.maxChars; $("#note-max").textContent = $("#note").maxLength;
+      $("#card-to").maxLength = c.toMax || 20; $("#card-from").maxLength = c.fromMax || 20;
+    }
+    $("#card-names").hidden = !(c.to || c.from);
+    $("#card-to").closest("label").hidden = !c.to; $("#card-from").closest("label").hidden = !c.from;
+    Cards.fill($("#card-preview"), c, { message: state.note, to: state.to, from: state.from }, true);
   }
 
   function update() {
@@ -105,7 +130,8 @@
     });
     const ok = n >= D.minStems;
     const hint = $("#stem-hint");
-    hint.textContent = `${n} stem${n === 1 ? "" : "s"} selected · minimum ${D.minStems}, maximum ${D.maxStems}`;
+    const wi = wrapInfo(), sz = wi.size;
+    hint.textContent = `${n} stem${n === 1 ? "" : "s"} selected` + (sz ? ` · ${sz.name} wrapping${wi.upgraded ? " (large flowers)" : ""}` : "") + ` · maximum ${D.maxStems}`;
     hint.classList.toggle("warn", n > 0 && !ok);
 
     const emojis = D.flowers.flatMap(f => Array((state.stems[f.id] || 0)).fill(f.emoji)).slice(0, 24);
@@ -133,11 +159,13 @@
       emoji: "💐",
       custom: {
         flowers: D.flowers.filter(f => state.stems[f.id]).map(f => ({ name: f.name, qty: state.stems[f.id] })),
-        wrap: w.name,
+        wrap: wrapInfo().size ? `${w.name} (${wrapInfo().size.name} wrapping)` : w.name,
         extras: D.extras.filter(x => state.extras.has(x.id)).map(x => x.name),
         card: card() ? card().name : "",
         cardId: card() ? card().id : "",
-        message: card() ? state.note.trim() : "",
+        message: card() ? state.note.trim().slice(0, card().maxChars || K.maxChars) : "",
+        cardTo: card() && card().to ? state.to.trim() : "",
+        cardFrom: card() && card().from ? state.from.trim() : "",
         reference: state.ref ? { data: state.ref.data } : null
       }
     });
@@ -147,7 +175,7 @@
 
   function reset() {
     state = fresh();
-    $("#note").value = ""; shown = null; state.ref = null; refMsg(""); paintRef();
+    $("#note").value = ""; $("#card-to").value = ""; $("#card-from").value = ""; shown = null; state.ref = null; refMsg(""); paintRef();
     const wr = document.querySelector(`input[name="wrap"][value="${state.wrap}"]`); if (wr) wr.checked = true;
     document.querySelectorAll("#extra-list input").forEach(i => i.checked = false);
     renderPicker(); update();
@@ -163,6 +191,9 @@
   $("#extra-list").addEventListener("change", e => {
     e.target.checked ? state.extras.add(e.target.value) : state.extras.delete(e.target.value); update();
   });
+  $("#size-guide").textContent = "Wrapping price by size: " + D.sizes.map(s => `${s.name} (${rangeLabel(s)}) ${money(s.price)}`).join(" · ") +
+    (BULKY ? `. ${BULKY.min} or more ${BULKY.ids.map(id => (D.flowers.find(f => f.id === id) || {}).name).filter(Boolean).join(", ")} use ${(D.sizes.find(s => s.id === BULKY.size) || {}).name || "bigger"} wrapping at least.` : "");
+  $("#ask-link").href = "#contact";   // footer "Get in touch" section
   $("#ref-file").addEventListener("change", async e => {
     const f = e.target.files[0]; if (!f) return; refMsg("");
     if (!f.type.startsWith("image/")) return refMsg("Please choose a photo (JPG, PNG or WebP).");
@@ -174,9 +205,11 @@
   $("#card-list").addEventListener("click", e => {
     const t = e.target.closest("[data-card]"); if (!t) return;
     state.card = t.dataset.card || null;
-    if (!state.card) { state.note = ""; $("#note").value = ""; }
+    if (!state.card) { state.note = ""; state.to = ""; state.from = ""; $("#note").value = ""; $("#card-to").value = ""; $("#card-from").value = ""; }
     renderPicker(); update();
   });
+  $("#card-to").addEventListener("input", e => { state.to = e.target.value; update(); });
+  $("#card-from").addEventListener("input", e => { state.from = e.target.value; update(); });
   $("#note").addEventListener("input", e => { state.note = e.target.value; update(); });
   $("#add-btn").addEventListener("click", addToCart);
   $("#madd-btn").addEventListener("click", addToCart);

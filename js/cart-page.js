@@ -14,7 +14,8 @@
     parts.push(c.flowers.map(f => `${f.qty} × ${esc(f.name)}`).join(", "));
     parts.push(`Wrap: ${esc(c.wrap)}`);
     if (c.extras.length) parts.push(`Extras: ${c.extras.map(esc).join(", ")}`);
-    if (c.card) parts.push(`Wish card: ${esc(c.card)}`);
+    if (c.card) parts.push(`Wish card: ${esc(c.card)}` + (c.cardTo || c.cardFrom ? ` (${[c.cardTo && "To: " + esc(c.cardTo), c.cardFrom && "From: " + esc(c.cardFrom)].filter(Boolean).join(", ")})` : ""));
+    if (c.other) parts.push(`Other request: ${esc(c.other)}`);
     let html = parts.join("<br>");
     if (c.message) html += `<em>“${esc(c.message)}”</em>`;
     if (c.reference && /^[A-Za-z0-9+\/=]+$/.test(c.reference.data || "")) html += `<img alt="Reference photo" src="data:image/jpeg;base64,${c.reference.data}" style="width:56px;height:70px;object-fit:cover;border-radius:8px;margin-top:.4rem;display:block">`;
